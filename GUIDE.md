@@ -268,6 +268,8 @@ Lecture :
 5. Premier lancement CAMELS : échec de l'indexation des années bissextiles, corrigé.
 6. Consolidation : réglage sur validation temporelle, puis trois graines sur le test.
 7. Licence du code : MIT ou Apache-2.0 au choix ; documentation sous CC BY 4.0 ; copyright Pierre TOUNDOH.
+8. Essais de correctifs sur validation (forçages complets, pondération, attributs statiques) : trois graines chacun. Les attributs statiques gagnent sur la validation, mais le test 1998-2014 ne confirme qu'un gain faible et non robuste (+0,011 de NSE médian en moyenne).
+9. Clôture du réglage du LSTM. Les bassins de test ont été consultés plusieurs fois au cours de ces essais, donc aucun nouvel essai n'est lancé sur ce modèle. Tout résultat ultérieur sur le même modèle devra être présenté comme exploratoire, avec un nouveau jeu de bassins ou une nouvelle période. Décision prise le 29 décembre 2026 par Toyin.
 
 # 13. Licence
 

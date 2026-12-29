@@ -67,6 +67,8 @@ CAMELS_DIR=/chemin/vers/dossier python lstm_camels.py   # test CAMELS
 3. PyTorch installé depuis PyPI, parce que le dépôt PyTorch était bloqué dans l'environnement de test.
 4. Téléchargement de CAMELS depuis Zenodo. Un premier téléchargement a été interrompu puis corrompu (deux écritures simultanées). Il a été refait d'un seul coup et vérifié : taille identique au serveur, test d'intégrité sans erreur.
 5. Premier lancement CAMELS : échec de l'indexation des jours bissextiles, corrigé. Le résultat rapporté vient du lancement corrigé.
+6. Essais de correctifs sur validation (forçages complets, pondération, attributs statiques), trois graines chacun. Les attributs statiques gagnent nettement sur la validation, mais le test 1998-2014 ne confirme qu'un gain faible et non robuste.
+7. Clôture du réglage du LSTM : les bassins de test ont été consultés plusieurs fois, donc aucun nouvel essai n'est lancé sur ce modèle. Tout résultat ultérieur devra être présenté comme exploratoire. Décision prise le 29 décembre 2026 par Toyin.
 
 ## Documentation
 
