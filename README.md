@@ -66,6 +66,25 @@ CAMELS_DIR=/chemin/vers/dossier python lstm_camels.py   # test CAMELS
 4. Téléchargement de CAMELS depuis Zenodo. Un premier téléchargement a été interrompu puis corrompu (deux écritures simultanées). Il a été refait d'un seul coup et vérifié : taille identique au serveur, test d'intégrité sans erreur.
 5. Premier lancement CAMELS : échec de l'indexation des jours bissextiles, corrigé. Le résultat rapporté vient du lancement corrigé.
 
+## Documentation
+
+- [GUIDE.pdf](GUIDE.pdf) : guide complet (données, méthode, protocole, dictionnaire des résultats, limites). Source : [GUIDE.md](GUIDE.md).
+- [REPRODUCTION.md](REPRODUCTION.md) : pas à pas pour refaire le test de zéro, avec les erreurs rencontrées.
+
+Structure du dépôt :
+
+| Fichier | Rôle |
+|---|---|
+| `donnees_exemple.py` | Génère le jeu synthétique. |
+| `lstm_pluie_debit.py` | Test d'exemple. |
+| `lstm_camels.py` | Test CAMELS, configuration d'origine. |
+| `lstm_camels_consolidation.py` | Réglage sur validation, puis trois graines sur le test. |
+| `experiences_correctifs.py` | Essais de correctifs sur la validation. |
+| `resultats_*.json` | Scores par bassin et résumés. |
+| `PROVENANCE.md`, `PROVENANCE_SHA256.txt` | Origine des données et empreintes. |
+| `requirements.txt` | Versions épinglées. |
+| `LICENSE` | Licence MIT, pour le code seulement. |
+
 ## Licence
 
 Code : [licence MIT](LICENSE), copyright Pierre TOUNDOH.
