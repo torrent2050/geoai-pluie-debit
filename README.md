@@ -1,5 +1,7 @@
 # LSTM régional pluie-débit : tests reproductibles
 
+Test d'un réseau LSTM régional, entraîné sur plusieurs bassins à la fois, pour prédire le débit journalier à partir de la pluie et de la température. Données : CAMELS v1.2 (671 bassins américains, 571 retenus après exclusion des données manquantes). Validation par bassins retenus et par années, dépôt entièrement reproductible à partir des données publiques. Code sous MIT ou Apache-2.0, documentation sous CC BY 4.0.
+
 ## Résultats
 
 **Test principal : CAMELS v1.2 (671 bassins américains), 114 bassins retenus jamais vus à l'entraînement.**

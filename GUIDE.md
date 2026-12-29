@@ -109,6 +109,22 @@ Généré par `donnees_exemple.py`, graine 20261229. 40 bassins, 3650 jours chac
 
 Climatologie journalière : pour chaque jour de l'année, moyenne du débit des bassins d'entraînement sur la période d'entraînement. Cette baseline ne contient aucune information de pluie. C'est un plancher, pas une référence sophistiquée.
 
+## Origine de l'EA-LSTM
+
+Les informations suivantes ont été lues dans les articles eux-mêmes (pages HESS).
+
+- **EA-LSTM** (Entity-Aware LSTM) : présenté par Kratzert, Klotz, Shalev, Klambauer, Hochreiter et Nearing dans *Hydrology and Earth System Sciences* 23, 5089 (2019), doi:10.5194/hess-23-5089-2019, publié le 17 décembre 2019. Affiliations imprimées : Institute for Machine Learning, Université Johannes Kepler de Linz (Kratzert, Klotz, Klambauer, Hochreiter) ; Google Research, Tel Aviv (Shalev) ; Département des sciences géologiques, Université de l'Alabama (Nearing).
+- **Premier travail LSTM sur CAMELS** : Kratzert et al. 2018, *HESS* 22, 6005, doi:10.5194/hess-22-6005-2018. Auteurs : Kratzert, Klotz, Brenner, Schulz et Herrnegger, de l'Université des ressources naturelles et des sciences de la vie de Vienne (BOKU). Cet article porte sur 241 bassins de 4 unités hydrologiques, et non sur l'ensemble de CAMELS.
+
+Points non retenus, faute de confirmation dans les pages lues :
+
+- le partenariat « Google Flood Forecasting » attribué à l'EA-LSTM ; seul le rattachement de Shalev à Google Research apparaît ;
+- le rôle de BOKU dans l'EA-LSTM : BOKU n'apparaît que pour l'article de 2018 ;
+- le rôle de Hochreiter comme co-inventeur du LSTM en 1997 avec Schmidhuber : c'est un fait connu, mais il n'a pas été vérifié dans cette série de lectures, donc il n'est pas cité ici ;
+- NeuralHydrology comme lieu de conception de l'EA-LSTM : non vérifié, donc non cité comme origine.
+
+Les pages lues sont tronquées au-delà de 100 000 caractères. Une mention de ces noms dans la fin de l'article n'est pas exclue.
+
 # 5. Protocole de validation
 
 - **Validation par bassins retenus :** les bassins retenus ne servent ni à l'entraînement, ni à la normalisation, ni à la climatologie.
@@ -209,11 +225,28 @@ Lecture :
 
 Limites de ces essais :
 
-- Les scores sont mesurés sur les bassins d'entraînement, sur la période 1994-1997. Ils ne disent rien de la généralisation à des bassins inconnus. Seul le test 1998-2014 sur les bassins retenus répondra à cette question, et il n'a pas encore été lancé pour les attributs statiques.
+- Les scores sont mesurés sur les bassins d'entraînement, sur la période 1994-1997. Ils ne disent rien de la généralisation à des bassins inconnus. Le test 1998-2014 sur les bassins retenus répond à cette question. Son résultat est présenté plus bas : le gain de validation ne s'y retrouve que très partiellement.
 - Les attributs CAMELS sont calculés sur l'ensemble de la période d'observation, qui inclut les années de test. Ce n'est pas une fuite de la cible (ce ne sont pas des débits), mais c'est une information sur la période de test. Elle est courante dans la littérature et doit être signalée.
 - Une division 0/0 apparaît dans la normalisation des forçages. Elle est neutralisée par `nan_to_num` et n'a pas été corrigée à la source.
 
-Prochaine étape : lancer le test 1998-2014 sur les bassins retenus avec les attributs statiques, sur les trois graines, avec la même configuration que le test de référence.
+### Test sur les bassins retenus, 1998-2014
+
+Une fois le réglage des essais terminé, l'essai aux attributs statiques a été lancé sur les bassins retenus (114 bassins jamais vus à l'entraînement), avec la même configuration que la référence de test (taille cachée 128, 2000 itérations) et les mêmes trois graines. Le code est `test_attributs.py`, les résultats sont dans `resultats_test_attributs.json`. Aucun réglage n'a été fait après avoir vu ce test.
+
+| Graine | NSE médian, référence | NSE médian, attributs | KGE médian, référence | KGE médian, attributs | Négatifs, référence | Négatifs, attributs |
+|---|---|---|---|---|---|---|
+| 20261229 | 0,557 | 0,567 | 0,537 | 0,527 | 18 | 13 |
+| 1 | 0,587 | 0,626 | 0,544 | 0,606 | 17 | 14 |
+| 2 | 0,602 | 0,586 | 0,550 | 0,550 | 10 | 11 |
+| Moyenne | 0,582 | 0,593 | 0,544 | 0,561 | 15 | 13 |
+
+Lecture :
+
+- **Le gain de validation ne se retrouve pas en totalité sur les bassins retenus.** Sur la validation, les attributs ajoutaient environ 0,10 de NSE médian. Sur les bassins retenus, l'écart moyen est de 0,011 de NSE et de 0,017 de KGE. Il change de signe selon la graine.
+- **L'écart est dans la variation entre graines.** Les trois graines vont de -0,016 à +0,039. Trois graines ne suffisent pas à établir un gain.
+- **Une explication plausible.** Les attributs permettent au réseau de reconnaître chaque bassin. Sur la validation, qui porte sur les bassins d'entraînement, cette reconnaissance flatte le score. Sur des bassins jamais vus, elle n'aide qu'un peu. Ce n'est qu'une hypothèse : elle n'a pas été testée.
+- **Conclusion provisoire.** Les attributs statiques améliorent peu le modèle sur des bassins jamais vus, et de façon non robuste. Le correctif ne peut pas être retenu comme acquis avant un essai sur plus de graines, ou sur un protocole qui sépare mieux les bassins.
+
 
 # 11. Limites
 
@@ -251,4 +284,6 @@ Prochaine étape : lancer le test 1998-2014 sur les bassins retenus avec les att
 - Dépôt du test : https://github.com/torrent2050/geoai-pluie-debit
 - Newman et al. (2015) : doi:10.5194/hess-19-209-2015
 - Addor et al. (2017) : doi:10.5194/hess-2017-169
+- Kratzert et al. (2018), *HESS* 22, 6005 : doi:10.5194/hess-22-6005-2018
+- Kratzert et al. (2019), *HESS* 23, 5089 (EA-LSTM) : doi:10.5194/hess-23-5089-2019
 - Gupta et al. (2009), métrique KGE : référence à compléter, DOI non vérifié.
