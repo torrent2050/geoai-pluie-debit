@@ -72,6 +72,12 @@ Résultat attendu, lancement de référence :
 
 Avec 571 bassins retenus après exclusion : 457 pour l'entraînement, 114 pour le test. Le fichier `resultats_camels.json` est écrit dans le dossier courant.
 
+Pour les essais de correctifs (section 10 du guide), lancez `experiences_correctifs.py` avec un essai (`reference`, `forcages`, `ponderation`, `attributs`) et une graine dans `GRAINE`. Pour l'essai `attributs`, le dossier `CAMELS_DIR` doit aussi contenir `camels_clim.txt`, `camels_soil.txt`, `camels_topo.txt` et `camels_vege.txt`, téléchargés depuis le même dépôt Zenodo. Leurs empreintes sont dans `PROVENANCE_SHA256.txt`. Les résultats s'ajoutent à `experiences.json`, dans le dossier courant.
+
+```
+GRAINE=1 CAMELS_DIR=~/donnees/camels python experiences_correctifs.py attributs
+```
+
 **Non vérifié :** que votre lancement reproduit ces chiffres à l'identique. Je n'ai fait qu'un seul lancement réussi. Les graines sont fixées, mais je n'ai pas testé la reproductibilité entre deux lancements.
 
 ## 6. Erreurs rencontrées pendant la mise en place

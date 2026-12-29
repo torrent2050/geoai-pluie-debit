@@ -183,22 +183,37 @@ Constats :
 
 # 10. Essais de correctifs
 
-Trois variantes ont été évaluées sur la validation (bassins d'entraînement, 1994-1997), avec la même configuration (taille cachée 128, 2000 itérations, graine 20261229). Les résultats sont dans `experiences.json`, échecs inclus. Aucun bassin retenu ni année de test n'a servi.
+Trois variantes du modèle de référence ont été évaluées sur la validation : bassins d'entraînement, 1994-1997. Chaque variante a été lancée avec trois graines (20261229, 1 et 2). La graine fixe le découpage des bassins et l'initialisation du réseau. La configuration est la même partout : taille cachée 128, 2000 itérations. Aucun bassin retenu et aucune année de test (1998-2014) n'ont servi. Tous les essais sont consignés dans `experiences.json`, échecs inclus.
 
-| Essai | Description | NSE médian validation | KGE médian validation | Bassins à NSE négatif |
-|---|---|---|---|---|
-| Référence | précipitation, Tmax, Tmin ; perte standard | 0,594 | 0,528 | 35 / 462 |
-| Forçages complets | ajoute durée du jour, rayonnement, neige, vapeur (7 entrées dynamiques) | 0,602 | 0,554 | 34 / 462 |
-| Pondération | perte pondérée par l'inverse de la variance du débit de chaque bassin | 0,515 | 0,438 | 28 / 462 |
+| Essai | Entrées | Graine | NSE médian validation | KGE médian validation | Bassins à NSE négatif |
+|---|---|---|---|---|---|
+| Référence | 3 forçages | 20261229 | 0,594 | 0,528 | 35 / 462 |
+| Référence | 3 forçages | 1 | 0,578 | 0,517 | 32 / 462 |
+| Référence | 3 forçages | 2 | 0,599 | 0,543 | 34 / 462 |
+| Forçages complets | 7 forçages | 20261229 | 0,602 | 0,554 | 34 / 462 |
+| Forçages complets | 7 forçages | 1 | 0,626 | 0,581 | 31 / 462 |
+| Forçages complets | 7 forçages | 2 | 0,616 | 0,594 | 36 / 462 |
+| Attributs statiques | 3 forçages + 34 attributs | 20261229 | 0,697 | 0,664 | 23 / 462 |
+| Attributs statiques | 3 forçages + 34 attributs | 1 | 0,702 | 0,664 | 13 / 462 |
+| Attributs statiques | 3 forçages + 34 attributs | 2 | 0,681 | 0,638 | 18 / 462 |
+| Pondération (graine 20261229 seulement) | 3 forçages | 20261229 | 0,515 | 0,438 | 28 / 462 |
+
+Le nombre d'attributs statiques est de 38 au total, dont 4 de base (surface, altitude, pente, forêt) et 34 tirés des fichiers CAMELS de climat, de sol, de topographie et de végétation. Le fichier `camels_hydro.txt` est exclu, car ses indices sont calculés à partir du débit lui-même.
 
 Lecture :
 
-- **Forçages complets :** gain de 0,008 de NSE. Il est du même ordre que l'écart entre deux configurations du réglage, donc il n'est pas retenu comme acquis.
-- **Pondération :** la médiane baisse de 0,08, alors que le nombre de bassins négatifs diminue (28 au lieu de 35). La pondération améliore donc les bassins les plus difficiles au prix des bassins typiques. Ce n'est pas un correctif net.
-- **Référence de cette série :** 0,594, contre 0,606 pour la même configuration dans `lstm_camels_consolidation.py`. Les deux scripts tirent les lots d'entraînement différemment. L'écart de 0,012 donne donc une idée du bruit d'exécution.
-- **Avertissement numérique :** une division 0/0 apparaît dans la normalisation des forçages (avertissement numpy, lignes de `experiences_correctifs.py`). Elle est neutralisée par `nan_to_num`, sans effet visible sur les scores. Je ne l'ai pas corrigée à la source.
+- **Attributs statiques :** c'est le seul essai qui progresse nettement et de façon régulière. Moyenne sur trois graines : NSE médian 0,693, contre 0,590 pour la référence. Les bassins à NSE négatif passent d'environ 34 à 18 en moyenne. Le gain est de l'ordre de 0,10 et il est plus grand que la variation entre graines, qui est d'environ 0,02 pour la référence.
+- **Forçages complets :** gain moyen de 0,024 sur trois graines (0,615 contre 0,590). Le gain est positif dans les trois cas, mais reste modeste et n'est établi que sur la validation.
+- **Pondération :** la médiane baisse de 0,08 alors que le nombre de bassins négatifs diminue. La pondération aide les bassins difficiles au prix des bassins typiques. Elle n'a été testée que sur une graine et n'est pas retenue.
+- **Référence :** 0,606 dans `lstm_camels_consolidation.py` et 0,590 en moyenne ici. Les deux scripts tirent les lots d'entraînement différemment. L'écart donne une idée du bruit d'exécution.
 
-Aucun essai n'a été retenu comme correctif. La prochaine étape serait de tester les forçages complets sur plusieurs graines, avant de conclure.
+Limites de ces essais :
+
+- Les scores sont mesurés sur les bassins d'entraînement, sur la période 1994-1997. Ils ne disent rien de la généralisation à des bassins inconnus. Seul le test 1998-2014 sur les bassins retenus répondra à cette question, et il n'a pas encore été lancé pour les attributs statiques.
+- Les attributs CAMELS sont calculés sur l'ensemble de la période d'observation, qui inclut les années de test. Ce n'est pas une fuite de la cible (ce ne sont pas des débits), mais c'est une information sur la période de test. Elle est courante dans la littérature et doit être signalée.
+- Une division 0/0 apparaît dans la normalisation des forçages. Elle est neutralisée par `nan_to_num` et n'a pas été corrigée à la source.
+
+Prochaine étape : lancer le test 1998-2014 sur les bassins retenus avec les attributs statiques, sur les trois graines, avec la même configuration que le test de référence.
 
 # 11. Limites
 

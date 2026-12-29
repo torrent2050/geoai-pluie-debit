@@ -11,6 +11,8 @@ Usage : python experiences_correctifs.py <essai>
     reference     : entrées précipitation, Tmax, Tmin ; perte MSE standard
     forcages      : ajoute durée du jour, rayonnement, neige, pression de vapeur (NLDAS complet)
     ponderation   : perte pondérée par l'inverse de la variance du débit de chaque bassin d'entraînement
+    attributs     : ajoute des attributs statiques (climat, sol, topographie, végétation des fichiers CAMELS),
+                    sans attribut dérivé du débit (camels_hydro.txt exclu pour éviter une fuite)
 Résultats ajoutés à experiences.json, échecs inclus.
 """
 import datetime as dt
@@ -35,7 +37,7 @@ BATCH = 64
 LR = 3e-3
 TAILLE = 128
 ITERATIONS = 2000
-GRAINE = 20261229
+GRAINE = int(os.environ.get("GRAINE", "20261229"))  # graine du découpage et de l'initialisation
 FRAC_RETENUS = 0.2
 
 
@@ -86,6 +88,39 @@ def charger(avec_forcages):
     return bassins
 
 
+FICHIERS_ATTRIBUTS = ["camels_clim.txt", "camels_soil.txt", "camels_topo.txt", "camels_vege.txt"]
+EXCLUS_TEXTE = {"camels_vege.txt": ["dom_land_cover"]}
+
+
+def charger_attributs_etendus():
+    """Attributs statiques numériques par identifiant de bassin (fichiers CAMELS, séparés par ';')."""
+    colonnes, valeurs = [], {}
+    for fichier in FICHIERS_ATTRIBUTS:
+        lignes = open(os.path.join(CAMELS_DIR, fichier), encoding="utf-8").read().splitlines()
+        noms = lignes[0].split(";")[1:]
+        lignes_donnees = [l.split(";") for l in lignes[1:] if l.strip()]
+        for j, nom in enumerate(noms, start=1):
+            if nom in EXCLUS_TEXTE.get(fichier, []):
+                continue
+            ok = True
+            for c in lignes_donnees:
+                v = c[j].strip() if j < len(c) else "NA"
+                if v not in ("NA", ""):
+                    try:
+                        float(v)
+                    except ValueError:
+                        ok = False
+                        break
+            if ok:
+                colonnes.append(f"{fichier}:{nom}")
+                for c in lignes_donnees:
+                    v = c[j].strip() if j < len(c) else "NA"
+                    valeurs.setdefault(c[0].strip(), []).append(
+                        float(v) if v not in ("NA", "") else np.nan)
+        # une ligne par bassin : on complète le tableau des colonnes de ce fichier
+    return valeurs, colonnes
+
+
 def filtrer(bassins, jours):
     out = []
     for b in bassins:
@@ -117,11 +152,21 @@ def run(essai):
     avec_forcages = essai == "forcages"
     ponderer = essai == "ponderation"
     jours = jours_etude()
+    avec_attributs = essai == "attributs"
     bassins = filtrer(charger(avec_forcages), jours)
     rng = np.random.default_rng(GRAINE)
     ids = rng.permutation(len(bassins))
     n_tr = int(round(len(bassins) * (1 - FRAC_RETENUS)))
     tr = [bassins[i] for i in ids[:n_tr]]
+    if avec_attributs:
+        ext, _ = charger_attributs_etendus()
+        for b in bassins:
+            b["ext"] = np.array(ext[b["id"]], dtype=float)
+        ext_tr = np.stack([b["ext"] for b in tr])
+        ext_mu = np.nanmean(ext_tr, axis=0)  # moyennes des bassins d'entraînement seulement
+        for b in bassins:
+            e = np.where(np.isnan(b["ext"]), ext_mu, b["ext"])
+            b["stat"] = np.concatenate([b["stat"], e])
     idx_fit = np.array([i for i, d in enumerate(jours) if 1980 <= d.year <= 1993])
     idx_val = np.array([i for i, d in enumerate(jours) if 1994 <= d.year <= 1997])
     n_dyn = tr[0]["d"].shape[1]
@@ -130,6 +175,7 @@ def run(essai):
     d_mu, d_sd = np.nanmean(d_all, axis=0), np.nanstd(d_all, axis=0)
     s_all = np.stack([b["stat"] for b in tr])
     s_mu, s_sd = s_all.mean(0), s_all.std(0)
+    s_sd = np.where(s_sd == 0, 1.0, s_sd)
     qs = np.sqrt(np.concatenate([b["q"][idx_fit] for b in tr]))
     q_mu, q_sd = np.nanmean(qs), np.nanstd(qs)
 
@@ -150,7 +196,7 @@ def run(essai):
     donnees = [entree(b) for b in tr]
     torch.manual_seed(GRAINE)
     rng = np.random.default_rng(GRAINE)
-    modele = Modele(n_dyn, 4, TAILLE)
+    modele = Modele(n_dyn, s_all.shape[1], TAILLE)
     opt = torch.optim.Adam(modele.parameters(), lr=LR)
     debut_fit, fin_fit = idx_fit[0], idx_fit[-1] + 1
     for _ in range(ITERATIONS):
@@ -193,7 +239,7 @@ def run(essai):
         res.append({"bassin": b["id"], "nse": float(base.nse(o, s_)), "kge": float(base.kge(o, s_))})
     nse_med = float(np.median([r["nse"] for r in res]))
     kge_med = float(np.median([r["kge"] for r in res]))
-    resultat = {"essai": essai, "n_entrees": n_dyn, "ponderation": ponderer,
+    resultat = {"essai": essai, "graine": GRAINE, "n_entrees": n_dyn, "n_attributs": int(s_all.shape[1]), "ponderation": ponderer,
                 "nse_val_median": nse_med, "kge_val_median": kge_med,
                 "nse_negatifs": int(sum(r["nse"] < 0 for r in res)), "n_bassins": len(res)}
     print(json.dumps(resultat, ensure_ascii=False), flush=True)

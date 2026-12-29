@@ -25,5 +25,78 @@
     "kge_val_median": 0.4378321343825549,
     "nse_negatifs": 28,
     "n_bassins": 462
+  },
+  {
+    "essai": "reference",
+    "graine": 1,
+    "n_entrees": 3,
+    "ponderation": false,
+    "nse_val_median": 0.5777915541333241,
+    "kge_val_median": 0.5167979520502242,
+    "nse_negatifs": 32,
+    "n_bassins": 462
+  },
+  {
+    "essai": "forcages",
+    "graine": 1,
+    "n_entrees": 7,
+    "ponderation": false,
+    "nse_val_median": 0.6257753063350784,
+    "kge_val_median": 0.5812267572132067,
+    "nse_negatifs": 31,
+    "n_bassins": 462
+  },
+  {
+    "essai": "reference",
+    "graine": 2,
+    "n_entrees": 3,
+    "ponderation": false,
+    "nse_val_median": 0.5992247823338099,
+    "kge_val_median": 0.5430572239753768,
+    "nse_negatifs": 34,
+    "n_bassins": 462
+  },
+  {
+    "essai": "forcages",
+    "graine": 2,
+    "n_entrees": 7,
+    "ponderation": false,
+    "nse_val_median": 0.6156751584941766,
+    "kge_val_median": 0.5938195688139573,
+    "nse_negatifs": 36,
+    "n_bassins": 462
+  },
+  {
+    "essai": "attributs",
+    "graine": 20261229,
+    "n_entrees": 3,
+    "n_attributs": 38,
+    "ponderation": false,
+    "nse_val_median": 0.6965541024857638,
+    "kge_val_median": 0.6636061266666072,
+    "nse_negatifs": 23,
+    "n_bassins": 462
+  },
+  {
+    "essai": "attributs",
+    "graine": 1,
+    "n_entrees": 3,
+    "n_attributs": 38,
+    "ponderation": false,
+    "nse_val_median": 0.7015179777915147,
+    "kge_val_median": 0.6635954566851306,
+    "nse_negatifs": 13,
+    "n_bassins": 462
+  },
+  {
+    "essai": "attributs",
+    "graine": 2,
+    "n_entrees": 3,
+    "n_attributs": 38,
+    "ponderation": false,
+    "nse_val_median": 0.6812255553116159,
+    "kge_val_median": 0.6379767869902813,
+    "nse_negatifs": 18,
+    "n_bassins": 462
   }
 ]
