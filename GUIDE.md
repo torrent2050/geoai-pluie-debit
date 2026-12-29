@@ -183,7 +183,22 @@ Constats :
 
 # 10. Essais de correctifs
 
-Le fichier `experiences_correctifs.py` évalue trois variantes sur la validation. Les résultats sont consignés dans `experiences.json`, échecs inclus. Au moment de la rédaction de ce guide, ils ne sont pas encore disponibles. Cette section sera complétée une fois les essais terminés.
+Trois variantes ont été évaluées sur la validation (bassins d'entraînement, 1994-1997), avec la même configuration (taille cachée 128, 2000 itérations, graine 20261229). Les résultats sont dans `experiences.json`, échecs inclus. Aucun bassin retenu ni année de test n'a servi.
+
+| Essai | Description | NSE médian validation | KGE médian validation | Bassins à NSE négatif |
+|---|---|---|---|---|
+| Référence | précipitation, Tmax, Tmin ; perte standard | 0,594 | 0,528 | 35 / 462 |
+| Forçages complets | ajoute durée du jour, rayonnement, neige, vapeur (7 entrées dynamiques) | 0,602 | 0,554 | 34 / 462 |
+| Pondération | perte pondérée par l'inverse de la variance du débit de chaque bassin | 0,515 | 0,438 | 28 / 462 |
+
+Lecture :
+
+- **Forçages complets :** gain de 0,008 de NSE. Il est du même ordre que l'écart entre deux configurations du réglage, donc il n'est pas retenu comme acquis.
+- **Pondération :** la médiane baisse de 0,08, alors que le nombre de bassins négatifs diminue (28 au lieu de 35). La pondération améliore donc les bassins les plus difficiles au prix des bassins typiques. Ce n'est pas un correctif net.
+- **Référence de cette série :** 0,594, contre 0,606 pour la même configuration dans `lstm_camels_consolidation.py`. Les deux scripts tirent les lots d'entraînement différemment. L'écart de 0,012 donne donc une idée du bruit d'exécution.
+- **Avertissement numérique :** une division 0/0 apparaît dans la normalisation des forçages (avertissement numpy, lignes de `experiences_correctifs.py`). Elle est neutralisée par `nan_to_num`, sans effet visible sur les scores. Je ne l'ai pas corrigée à la source.
+
+Aucun essai n'a été retenu comme correctif. La prochaine étape serait de tester les forçages complets sur plusieurs graines, avant de conclure.
 
 # 11. Limites
 

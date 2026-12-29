@@ -1,0 +1,29 @@
+[
+  {
+    "essai": "reference",
+    "n_entrees": 3,
+    "ponderation": false,
+    "nse_val_median": 0.5942996119597906,
+    "kge_val_median": 0.5277854825231827,
+    "nse_negatifs": 35,
+    "n_bassins": 462
+  },
+  {
+    "essai": "forcages",
+    "n_entrees": 7,
+    "ponderation": false,
+    "nse_val_median": 0.602025242847113,
+    "kge_val_median": 0.5544770617082526,
+    "nse_negatifs": 34,
+    "n_bassins": 462
+  },
+  {
+    "essai": "ponderation",
+    "n_entrees": 3,
+    "ponderation": true,
+    "nse_val_median": 0.5148665353649491,
+    "kge_val_median": 0.4378321343825549,
+    "nse_negatifs": 28,
+    "n_bassins": 462
+  }
+]

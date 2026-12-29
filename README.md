@@ -79,8 +79,8 @@ Structure du dépôt :
 | `lstm_pluie_debit.py` | Test d'exemple. |
 | `lstm_camels.py` | Test CAMELS, configuration d'origine. |
 | `lstm_camels_consolidation.py` | Réglage sur validation, puis trois graines sur le test. |
-| `experiences_correctifs.py` | Essais de correctifs sur la validation. |
-| `resultats_*.json` | Scores par bassin et résumés. |
+| `experiences_correctifs.py` | Essais de correctifs sur la validation (référence, forçages complets, pondération). |
+| `resultats_*.json`, `experiences.json` | Scores par bassin, résumés, et essais de correctifs (échecs inclus). |
 | `PROVENANCE.md`, `PROVENANCE_SHA256.txt` | Origine des données et empreintes. |
 | `requirements.txt` | Versions épinglées. |
 | `LICENSE` | Licence MIT, pour le code seulement. |
