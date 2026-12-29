@@ -68,6 +68,6 @@ CAMELS_DIR=/chemin/vers/dossier python lstm_camels.py   # test CAMELS
 
 ## Licence
 
-Code : [licence MIT](LICENSE), copyright torrent2050.
+Code : [licence MIT](LICENSE), copyright Pierre TOUNDOH.
 
 La licence MIT couvre le code de ce dépôt seulement. Elle ne couvre pas les données CAMELS, qui ont leurs propres conditions (voir la section Données).
