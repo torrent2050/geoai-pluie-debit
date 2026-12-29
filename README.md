@@ -23,7 +23,7 @@
 
 Protocole : 40 bassins synthétiques, 30 pour l'entraînement et 10 retenus. Entraînement 2010-2016, test 2017-2019.
 
-Détails et fichiers de sortie : `resultats_camels.json` et `resultats_exemple.json`.
+Détails et fichiers de sortie : `resultats_camels.json` et `resultats_exemple.json`. Pour refaire le test de zéro, suivez [REPRODUCTION.md](REPRODUCTION.md).
 
 ## Données
 
