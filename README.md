@@ -13,6 +13,10 @@ Test d'un réseau LSTM régional, entraîné sur plusieurs bassins à la fois, p
 
 Configuration retenue après réglage (taille cachée 128, 2000 itérations), trois graines : NSE médian moyen 0,582 (0,557, 0,587, 0,602). Avec 34 attributs statiques CAMELS ajoutés, même configuration : 0,593 (0,567, 0,626, 0,586). Le gain est de 0,011, dans la variation entre graines, donc non robuste. Détails et lecture dans le guide, sections 2 et 10.
 
+![Attributs statiques : validation et test, trois graines](illustrations/attributs_nse.png)
+
+Figure : NSE médian par graine, sans et avec les attributs CAMELS. Haut : validation sur les bassins d'entraînement. Bas : test sur les 114 bassins retenus. Script : `illustrations/figure_attributs.py`.
+
 - **Protocole de validation :** validation par bassins retenus. 80 % des bassins servent à l'entraînement, 20 % sont retenus et ne servent jamais à l'entraînement, à la normalisation ni à la baseline. Les dates sont aussi séparées : entraînement 1980-1997, test 1998-2014.
 - **Ce que cela mesure :** des bassins jamais vus à l'entraînement, sur la période 1998-2014. Ce n'est ni une prédiction en bassin non jaugé au sens strict, ni une validation croisée spatiale au sens de l'autocorrélation.
 - **Dispersion :** le NSE du LSTM va de -10,0 à 0,86 selon le bassin. 17 bassins sur 114 ont un NSE négatif.

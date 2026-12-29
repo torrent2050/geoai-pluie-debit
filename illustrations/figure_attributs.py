@@ -1,10 +1,10 @@
 import json, numpy as np, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-R = "/home/user/geoai-pluie-debit/"
-e = json.load(open(R + "experiences.json", encoding="utf-8"))
-c = json.load(open(R + "resultats_consolidation.json", encoding="utf-8"))
-a = json.load(open(R + "resultats_test_attributs.json", encoding="utf-8"))
+R = ""  # lancer depuis la racine du dépôt, après les fichiers JSON
+e = json.load(open("experiences.json", encoding="utf-8"))
+c = json.load(open("resultats_consolidation.json", encoding="utf-8"))
+a = json.load(open("resultats_test_attributs.json", encoding="utf-8"))
 # validation : référence = entrées sans graine (graine 20261229) + graines 1 et 2 ; attributs = trois graines
 val_ref = [0.594, 0.578, 0.599]
 val_att = [0.697, 0.702, 0.681]
@@ -60,5 +60,5 @@ fig.text(0.06, 0.018,
          "Modèle : LSTM régional, un seul réseau pour tous les bassins. Séparation par bassins et par années,\n"
          "pas une validation spatiale. Code et chiffres : github.com/torrent2050/geoai-pluie-debit",
          fontsize=13, color="#4a5868", va="bottom")
-fig.savefig("/mnt/project-files/geoai-pluie-debit/illustrations/attributs_nse.png", dpi=100)
+fig.savefig("illustrations/attributs_nse.png", dpi=100)
 print("ok")
