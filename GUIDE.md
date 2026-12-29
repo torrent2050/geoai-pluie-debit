@@ -28,8 +28,13 @@ Protocole : validation par bassins retenus. 80 % des bassins (457) servent à l'
 | Configuration retenue | 20261229 | 128 | 2000 | 0,557 | 0,537 | -0,208 | -0,442 | 18 / 114 |
 | Configuration retenue | 1 | 128 | 2000 | 0,587 | 0,544 | -0,125 | -0,314 | 17 / 114 |
 | Configuration retenue | 2 | 128 | 2000 | 0,602 | 0,550 | -0,084 | -0,257 | 10 / 114 |
+| Configuration retenue, attributs statiques étendus | 20261229 | 128 | 2000 | 0,567 | 0,527 | -0,208 | -0,442 | 13 / 114 |
+| Configuration retenue, attributs statiques étendus | 1 | 128 | 2000 | 0,626 | 0,606 | -0,125 | -0,314 | 14 / 114 |
+| Configuration retenue, attributs statiques étendus | 2 | 128 | 2000 | 0,586 | 0,550 | -0,084 | -0,257 | 11 / 114 |
 
 Lecture du tableau. La graine change à la fois le découpage des bassins et l'initialisation du réseau. Les lignes à graine 1 et 2 comparent donc des découpages différents. La baseline varie d'une graine à l'autre pour la même raison.
+
+Les lignes « attributs statiques étendus » ajoutent 34 attributs CAMELS à la configuration retenue. Elles sont décrites en section 10. Le gain moyen est de 0,011 de NSE, dans la variation entre graines.
 
 Le contrôle de reproduction a redonné exactement les scores de la première exécution (NSE 0,544, KGE 0,507) sur la même machine.
 
@@ -144,10 +149,14 @@ Les pages lues sont tronquées au-delà de 100 000 caractères. Une mention de c
 | `lstm_pluie_debit.py` | Test d'exemple : LSTM contre baseline. |
 | `lstm_camels.py` | Test CAMELS, configuration d'origine (taille 64, 800 itérations). |
 | `lstm_camels_consolidation.py` | Réglage sur validation, puis trois graines sur le test. |
-| `experiences_correctifs.py` | Essais de correctifs, un à un, sur la validation. |
+| `experiences_correctifs.py` | Essais de correctifs, un à un, sur la validation (référence, forçages, pondération, attributs statiques). |
+| `test_attributs.py` | Test 1998-2014 avec attributs statiques étendus, trois graines. |
 | `resultats_exemple.json` | Scores par bassin du test d'exemple. |
 | `resultats_camels.json` | Scores par bassin, test CAMELS d'origine. |
 | `resultats_consolidation.json` | Grille de validation et scores de test par graine. |
+| `resultats_test_attributs.json` | Scores par bassin, test avec attributs statiques. |
+| `experiences.json` | Tous les essais de correctifs sur validation, échecs inclus. |
+| `PROVENANCE.md`, `PROVENANCE_SHA256.txt` | Origine des données et empreintes. |
 | `PROVENANCE.md`, `PROVENANCE_SHA256.txt` | Origine des données et empreintes. |
 | `LICENSE` | Licence MIT, pour le code seulement. |
 
@@ -250,7 +259,7 @@ Lecture :
 
 # 11. Limites
 
-- **Entraînement court et réglage limité.** Le score de référence est un point de départ, pas une performance optimisée.
+- **Réglage limité et clos.** Le réglage porte sur une grille de quatre configurations, avec une seule graine. Il est clos depuis le 29 décembre 2026 (section 12). Les résultats d'essais postérieurs sur le même modèle seraient exploratoires.
 - **Pas de comparaison à une publication.** Je n'ai pas vérifié les scores publiés pour ce jeu et ce protocole. Ne pas comparer les chiffres sans cette vérification.
 - **Chiffre de 531 bassins.** Il vient du document de référence du projet. Il n'est ni confirmé ni infirmé. Le jeu CAMELS compte 671 bassins dans sa liste de métadonnées.
 - **Licence des données.** Zenodo et l'UCAR ne disent pas la même chose. Le dépôt ne redistribue rien.

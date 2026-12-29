@@ -1,20 +1,22 @@
 # LSTM régional pluie-débit : tests reproductibles
 
-Test d'un réseau LSTM régional, entraîné sur plusieurs bassins à la fois, pour prédire le débit journalier à partir de la pluie et de la température. Données : CAMELS v1.2 (671 bassins américains, 571 retenus après exclusion des données manquantes). Validation par bassins retenus et par années, dépôt entièrement reproductible à partir des données publiques. Code sous MIT ou Apache-2.0, documentation sous CC BY 4.0.
+Test d'un réseau LSTM régional, entraîné sur plusieurs bassins à la fois, pour prédire le débit journalier à partir de la pluie et de la température. Données : CAMELS v1.2 (671 bassins américains, 571 retenus après exclusion des données manquantes). Validation par bassins retenus et par années. Scripts, graines et empreintes sont fournis pour refaire les calculs à partir des données publiques. Code sous MIT ou Apache-2.0, documentation sous CC BY 4.0.
 
 ## Résultats
 
-**Test principal : CAMELS v1.2 (671 bassins américains), 114 bassins retenus jamais vus à l'entraînement.**
+**Test principal : CAMELS v1.2 (671 bassins américains), 114 bassins retenus jamais vus à l'entraînement.** Configuration d'origine, graine 20261229.
 
 | Modèle | NSE médian | KGE médian |
 |---|---|---|
 | LSTM régional | 0,544 | 0,507 |
 | Baseline climatologique | -0,208 | -0,442 |
 
+Configuration retenue après réglage (taille cachée 128, 2000 itérations), trois graines : NSE médian moyen 0,582 (0,557, 0,587, 0,602). Avec 34 attributs statiques CAMELS ajoutés, même configuration : 0,593 (0,567, 0,626, 0,586). Le gain est de 0,011, dans la variation entre graines, donc non robuste. Détails et lecture dans le guide, sections 2 et 10.
+
 - **Protocole de validation :** validation par bassins retenus. 80 % des bassins servent à l'entraînement, 20 % sont retenus et ne servent jamais à l'entraînement, à la normalisation ni à la baseline. Les dates sont aussi séparées : entraînement 1980-1997, test 1998-2014.
-- **Ce que cela mesure :** une prédiction en bassin non jaugé, sur la période 1998-2014. Ce n'est pas une validation croisée spatiale au sens de l'autocorrélation.
+- **Ce que cela mesure :** des bassins jamais vus à l'entraînement, sur la période 1998-2014. Ce n'est ni une prédiction en bassin non jaugé au sens strict, ni une validation croisée spatiale au sens de l'autocorrélation.
 - **Dispersion :** le NSE du LSTM va de -10,0 à 0,86 selon le bassin. 17 bassins sur 114 ont un NSE négatif.
-- **Limites :** entraînement court (800 itérations), sans réglage des hyperparamètres. Les scores ne sont pas comparés à une publication, car je n'ai pas vérifié de chiffre publié pour ce jeu.
+- **Limites :** entraînement court dans la configuration d'origine (800 itérations). Le réglage a porté sur quatre configurations et une seule graine, puis a été clos. Les scores ne sont pas comparés à une publication, car je n'ai pas vérifié de chiffre publié pour ce jeu.
 
 **Test d'exemple : données synthétiques.** Il valide seulement le pipeline. Il ne dit rien de la performance réelle.
 
@@ -54,7 +56,7 @@ CAMELS_DIR=/chemin/vers/dossier python lstm_camels.py   # test CAMELS
 
 ## Méthode
 
-- **Entrées dynamiques :** précipitation, Tmax et Tmin (NLDAS). **Entrées statiques :** surface, altitude, pente, fraction forestière.
+- **Entrées dynamiques :** précipitation, Tmax et Tmin (NLDAS). **Entrées statiques :** surface, altitude, pente, fraction forestière (configuration d'origine). L'essai aux 34 attributs CAMELS supplémentaires est décrit dans le guide, section 10.
 - **Cible :** racine carrée du débit spécifique (mm/j). Normalisation calculée sur les bassins d'entraînement seulement.
 - **Exclusion :** bassins avec plus de 5 % de données manquantes sur 1980-2014 (100 bassins sur 671).
 - **Baseline :** climatologie journalière moyenne des bassins d'entraînement.
@@ -84,6 +86,7 @@ Structure du dépôt :
 | `lstm_camels.py` | Test CAMELS, configuration d'origine. |
 | `lstm_camels_consolidation.py` | Réglage sur validation, puis trois graines sur le test. |
 | `experiences_correctifs.py` | Essais de correctifs sur la validation (référence, forçages complets, pondération, attributs statiques ; graine lue dans la variable d'environnement `GRAINE`). |
+| `test_attributs.py` | Test 1998-2014 avec attributs statiques étendus, trois graines. |
 | `resultats_*.json`, `experiences.json` | Scores par bassin, résumés, et essais de correctifs (échecs inclus). |
 | `PROVENANCE.md`, `PROVENANCE_SHA256.txt` | Origine des données et empreintes. |
 | `requirements.txt` | Versions épinglées. |
