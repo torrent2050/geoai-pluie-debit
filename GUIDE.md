@@ -297,4 +297,4 @@ Lecture :
 - Addor et al. (2017) : doi:10.5194/hess-2017-169
 - Kratzert et al. (2018), *HESS* 22, 6005 : doi:10.5194/hess-22-6005-2018
 - Kratzert et al. (2019), *HESS* 23, 5089 (EA-LSTM) : doi:10.5194/hess-23-5089-2019
-- Gupta et al. (2009), métrique KGE : référence à compléter, DOI non vérifié.
+- Gupta et al. (2009), métrique KGE : « Decomposition of the mean squared error and NSE performance criteria: Implications for improving hydrological modelling », *Journal of Hydrology* 377, 80-91, doi:10.1016/j.jhydrol.2009.08.003 (auteurs : Gupta, Kling, Yilmaz, Martinez ; vérifié sur la fiche de publication de l'université de Vienne, BOKU, qui donne ce DOI. La page de l'éditeur elle-même n'a pas pu être lue.).
