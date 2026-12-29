@@ -1,0 +1,71 @@
+# LSTM régional pluie-débit : tests reproductibles
+
+## Résultats
+
+**Test principal : CAMELS v1.2 (671 bassins américains), 114 bassins retenus jamais vus à l'entraînement.**
+
+| Modèle | NSE médian | KGE médian |
+|---|---|---|
+| LSTM régional | 0,544 | 0,507 |
+| Baseline climatologique | -0,208 | -0,442 |
+
+- **Protocole de validation :** validation par bassins retenus. 80 % des bassins servent à l'entraînement, 20 % sont retenus et ne servent jamais à l'entraînement, à la normalisation ni à la baseline. Les dates sont aussi séparées : entraînement 1980-1997, test 1998-2014.
+- **Ce que cela mesure :** une prédiction en bassin non jaugé, sur la période 1998-2014. Ce n'est pas une validation croisée spatiale au sens de l'autocorrélation.
+- **Dispersion :** le NSE du LSTM va de -10,0 à 0,86 selon le bassin. 17 bassins sur 114 ont un NSE négatif.
+- **Limites :** entraînement court (800 itérations), sans réglage des hyperparamètres. Les scores ne sont pas comparés à une publication, car je n'ai pas vérifié de chiffre publié pour ce jeu.
+
+**Test d'exemple : données synthétiques.** Il valide seulement le pipeline. Il ne dit rien de la performance réelle.
+
+| Modèle | NSE médian | KGE médian |
+|---|---|---|
+| LSTM régional | 0,967 | 0,945 |
+| Baseline climatologique | -0,782 | 0,026 |
+
+Protocole : 40 bassins synthétiques, 30 pour l'entraînement et 10 retenus. Entraînement 2010-2016, test 2017-2019.
+
+Détails et fichiers de sortie : `resultats_camels.json` et `resultats_exemple.json`.
+
+## Données
+
+Le dépôt ne contient aucune donnée CAMELS.
+
+- **CAMELS v1.2**, Zenodo record 15529996, DOI [10.5065/D6MW2F4D](https://doi.org/10.5065/D6MW2F4D). Fichier lu : `basin_timeseries_v1p2_metForcing_obsFlow.zip`. Empreintes dans `PROVENANCE_SHA256.txt`.
+- **Licence :** Zenodo indique CC BY 4.0. La page de l'UCAR indique « License Required » et renvoie à ses conditions d'utilisation. Les deux sources ne concordent pas. Vérifiez-les avant de réutiliser les données.
+- **Citations :** Newman et al. (2015), HESS 19, 209-223, doi:10.5194/hess-19-209-2015, pour les séries ; Addor et al. (2017), doi:10.5194/hess-2017-169, pour les attributs.
+- **Exemple synthétique :** généré par `donnees_exemple.py`, graine 20261229. Aucune donnée externe.
+
+Détails dans [PROVENANCE.md](PROVENANCE.md).
+
+## Reproduire
+
+```
+pip install -r requirements.txt        # torch 2.16.0, numpy 2.5.3
+python donnees_exemple.py               # test d'exemple
+python lstm_pluie_debit.py              # test d'exemple : LSTM
+CAMELS_DIR=/chemin/vers/dossier python lstm_camels.py   # test CAMELS
+```
+
+- Pour le test CAMELS, téléchargez l'archive depuis Zenodo et placez-la dans `CAMELS_DIR`. Comparez son empreinte SHA-256 avec `PROVENANCE_SHA256.txt`.
+- Graines fixées à 20261229 pour NumPy et PyTorch.
+- Le build PyTorch installé est le 2.16.0+cu132 de PyPI. Il s'exécute sur CPU, sans GPU.
+- Je n'ai pas vérifié qu'un second lancement reproduit les scores à l'identique.
+
+## Méthode
+
+- **Entrées dynamiques :** précipitation, Tmax et Tmin (NLDAS). **Entrées statiques :** surface, altitude, pente, fraction forestière.
+- **Cible :** racine carrée du débit spécifique (mm/j). Normalisation calculée sur les bassins d'entraînement seulement.
+- **Exclusion :** bassins avec plus de 5 % de données manquantes sur 1980-2014 (100 bassins sur 671).
+- **Baseline :** climatologie journalière moyenne des bassins d'entraînement.
+- **Métriques :** NSE et KGE (Gupta et al., 2009), médianes sur les bassins retenus.
+
+## Journal des décisions
+
+1. Choix du LSTM pluie-débit comme premier test : données publiques et reproductibles.
+2. Test d'exemple d'abord, pour valider le pipeline sans téléchargement.
+3. PyTorch installé depuis PyPI, parce que le dépôt PyTorch était bloqué dans l'environnement de test.
+4. Téléchargement de CAMELS depuis Zenodo. Un premier téléchargement a été interrompu puis corrompu (deux écritures simultanées). Il a été refait d'un seul coup et vérifié : taille identique au serveur, test d'intégrité sans erreur.
+5. Premier lancement CAMELS : échec de l'indexation des jours bissextiles, corrigé. Le résultat rapporté vient du lancement corrigé.
+
+## Licence
+
+Non choisie à ce stade. Le code ne doit pas être réutilisé avant qu'une licence soit ajoutée.

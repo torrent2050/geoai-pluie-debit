@@ -1,0 +1,7 @@
+# Données et sorties lourdes : jamais dans le dépôt
+*.zip
+*.xlsx
+camels_*.txt
+basin_*/
+__pycache__/
+*.pyc
