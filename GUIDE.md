@@ -204,9 +204,16 @@ Le fichier `experiences_correctifs.py` évalue trois variantes sur la validation
 4. Téléchargement de CAMELS depuis Zenodo. Un premier téléchargement a été interrompu puis corrompu (deux écritures simultanées). Il a été refait d'un seul coup et vérifié.
 5. Premier lancement CAMELS : échec de l'indexation des années bissextiles, corrigé.
 6. Consolidation : réglage sur validation temporelle, puis trois graines sur le test.
-7. Licence MIT pour le code, copyright Pierre TOUNDOH.
+7. Licence du code : MIT ou Apache-2.0 au choix ; documentation sous CC BY 4.0 ; copyright Pierre TOUNDOH.
 
-# 13. Sources
+# 13. Licence
+
+- **Code** : au choix, MIT (`LICENSE-MIT`) ou Apache-2.0 (`LICENSE-APACHE`).
+- **Documentation** : Creative Commons Attribution 4.0 International (`LICENSE-CC-BY-4.0`). Ce guide et le README sont sous cette licence.
+- **Données CAMELS** : hors licence du dépôt. Elles gardent leurs conditions d'origine. Zenodo affiche CC BY 4.0 ; la page de l'UCAR renvoie à ses conditions d'utilisation.
+- Textes vérifiés à la source : Apache-2.0 sur apache.org, CC BY 4.0 sur le dépôt GitHub de choosealicense (copie du texte légal ; creativecommons.org n'était pas accessible depuis l'environnement de travail).
+
+# 14. Sources
 
 - Zenodo, CAMELS v1.2 : https://zenodo.org/records/15529996
 - Page CAMELS de l'UCAR : https://ral.ucar.edu/solutions/products/camels

@@ -87,6 +87,8 @@ Structure du dépôt :
 
 ## Licence
 
-Code : [licence MIT](LICENSE), copyright Pierre TOUNDOH.
+- **Code** : au choix, [MIT](LICENSE-MIT) ou [Apache-2.0](LICENSE-APACHE).
+- **Documentation** (README, guide, reproduction) : [CC BY 4.0](LICENSE-CC-BY-4.0).
+- **Données CAMELS** : non incluses. Elles restent soumises à leurs propres conditions (voir Données).
 
-La licence MIT couvre le code de ce dépôt seulement. Elle ne couvre pas les données CAMELS, qui ont leurs propres conditions (voir la section Données).
+Détails et copyright : [LICENSE](LICENSE). Copyright (c) 2026 Pierre TOUNDOH.
