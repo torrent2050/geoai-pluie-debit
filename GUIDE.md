@@ -211,7 +211,7 @@ Le fichier `experiences_correctifs.py` évalue trois variantes sur la validation
 - **Code** : au choix, MIT (`LICENSE-MIT`) ou Apache-2.0 (`LICENSE-APACHE`).
 - **Documentation** : Creative Commons Attribution 4.0 International (`LICENSE-CC-BY-4.0`). Ce guide et le README sont sous cette licence.
 - **Données CAMELS** : hors licence du dépôt. Elles gardent leurs conditions d'origine. Zenodo affiche CC BY 4.0 ; la page de l'UCAR renvoie à ses conditions d'utilisation.
-- Textes vérifiés à la source : Apache-2.0 sur apache.org, CC BY 4.0 sur le dépôt GitHub de choosealicense (copie du texte légal ; creativecommons.org n'était pas accessible depuis l'environnement de travail).
+- Textes vérifiés à la source : Apache-2.0 sur apache.org, identique au texte du miroir GitHub ; CC BY 4.0 sur creativecommons.org (`legalcode.txt`), identique mot pour mot à la copie du miroir GitHub de choosealicense. Le fichier `LICENSE-CC-BY-4.0` est la copie officielle complète.
 
 # 14. Sources
 
